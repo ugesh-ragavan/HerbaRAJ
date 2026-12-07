@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/herba_dark</item>
+        <item name="android:statusBarColor">@color/herba_dark</item>
+        <item name="android:navigationBarColor">@color/herba_dark</item>
+    </style>
+    <color name="herba_dark">#0F2A1D</color>
+</resources>

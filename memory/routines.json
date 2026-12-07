@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "quiet_hours": "",
+ "routines": [
+  {
+   "id": "rd7555b",
+   "name": "Opening briefing",
+   "kind": "builtin",
+   "builtin": "briefing",
+   "text": "",
+   "trigger": {
+    "type": "startup"
+   },
+   "options": {
+    "news": false,
+    "news_topic": "",
+    "extra": ""
+   },
+   "deliver": "voice",
+   "agent": "general",
+   "minutes": 10,
+   "quiet": false,
+   "system": true,
+   "enabled": true,
+   "source": "",
+   "created": 1796472872.5752795,
+   "next_ts": 0.0,
+   "last_run": 1796641247.5869043,
+   "runs": 45,
+   "last_result": "ran"
+  },
+  {
+   "id": "rd0e8ae",
+   "name": "Check-in",
+   "kind": "builtin",
+   "builtin": "checkin",
+   "text": "",
+   "trigger": {
+    "type": "idle",
+    "minutes": 15,
+    "cooldown": 20
+   },
+   "options": {
+    "focuses": [
+     "The user's active projects or goals, if any are stored: ask how something is going, or offer a relevant tip.",
+     "The time of day and the user's wellbeing: a warm check-in, a reminder to take a break, or something timely.",
+     "Something genuinely interesting or useful — a fact, a suggestion, or a question based on what you know about this person."
+    ]
+   },
+   "deliver": "voice",
+   "agent": "general",
+   "minutes": 10,
+   "quiet": true,
+   "system": true,
+   "enabled": true,
+   "source": "",
+   "created": 1796472872.5851967,
+   "next_ts": 0.0,
+   "last_run": 1796484955.2806785,
+   "runs": 2,
+   "last_result": "ran"
+  },
+  {
+   "id": "r3580dd",
+   "name": "News watch",
+   "kind": "builtin",
+   "builtin": "news_watch",
+   "text": "",
+   "trigger": {
+    "type": "time",
+    "rule": {
+     "type": "interval",
+     "minutes": 30,
+     "start": "00:00",
+     "end": "23:59"
+    }
+   },
+   "options": {},
+   "deliver": "voice",
+   "agent": "general",
+   "minutes": 10,
+   "quiet": true,
+   "system": true,
+   "enabled": false,
+   "source": "",
+   "created": 1796472872.5873785,
+   "next_ts": 1796637600.0,
+   "last_run": 1796636045.7529812,
+   "runs": 18,
+   "last_result": "ran"
+  }
+ ],
+ "seeded": true
+}

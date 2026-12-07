@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>HerbaRAJ — Mobile &amp; TV</title>
+<style>
+  :root {
+    --deep-forest: #0F2A1D;
+    --mid-forest: #375534;
+    --sage: #6B9071;
+    --mist: #AEC3B0;
+    --cream-mint: #E3EED4;
+    --light-bg: #F2F6EE;
+    --white: #FFFFFF;
+    --coral: #B83B3B;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; height: 100%; width: 100%;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--deep-forest); color: #FFFFFF;
+    overflow: hidden;
+  }
+  body.tv-mode { font-size: 18px; }
+  .app-shell { display: flex; height: 100vh; width: 100vw; flex-direction: row; }
+
+  /* Left Navigation Rail (TV & Tablet/Desktop) */
+  .nav-rail {
+    width: 220px; flex-shrink: 0;
+    background: linear-gradient(180deg, #0F2A1D 0%, #193A28 100%);
+    border-right: 1px solid rgba(174,195,176,0.22);
+    display: flex; flex-direction: column; padding: 14px 10px; gap: 6px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 6px 8px 14px; border-bottom: 1px solid rgba(174,195,176,0.2); margin-bottom: 6px; }
+  .brand-title { font-weight: 800; font-size: 17px; letter-spacing: 0.4px; }
+  .brand-sub { font-size: 11px; color: var(--mist); }
+  .nav-btn {
+    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+    background: transparent; color: var(--cream-mint); border: 1px solid transparent;
+    border-radius: 10px; padding: 11px 12px; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .nav-btn.active {
+    background: linear-gradient(90deg, #375534, #6B9071);
+    color: #FFFFFF; border-color: var(--mist);
+  }
+  .nav-btn:focus, button:focus, input:focus, select:focus, textarea:focus, [tabindex]:focus {
+    outline: 3px solid #E3EED4; outline-offset: 2px;
+  }
+
+  .main-area {
+    flex: 1; display: flex; flex-direction: column; height: 100%; overflow: hidden;
+    background: var(--light-bg); color: var(--deep-forest);
+  }
+  .main-area.home-dark {
+    background: radial-gradient(circle at 50% 20%, #375534 0%, #1D3B2A 50%, #0F2A1D 100%);
+    color: #FFFFFF;
+  }
+
+  .top-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; border-bottom: 1px solid rgba(15,42,29,0.12); flex-shrink: 0; gap: 8px;
+  }
+  .home-dark .top-bar { border-bottom-color: rgba(227,238,212,0.18); }
+  .page-title { font-size: 20px; font-weight: 800; margin: 0; }
+  .pill {
+    display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 700;
+    background: var(--cream-mint); color: var(--deep-forest); border: 1px solid var(--sage);
+  }
+  .pill.alert { background: #FFF0F0; color: var(--coral); border-color: var(--coral); }
+
+  .page-scroll { flex: 1; overflow-y: auto; padding: 14px 16px 24px; }
+  .hidden { display: none !important; }
+
+  .card {
+    background: var(--white); border: 1px solid #C9D8C7; border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 12px; color: var(--deep-forest);
+  }
+  .hero-dark-card {
+    background: rgba(15,42,29,0.72); border: 1px solid rgba(174,195,176,0.32);
+    border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; color: #FFFFFF;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+
+  .btn {
+    border: none; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700;
+    cursor: pointer; background: var(--mid-forest); color: #FFFFFF;
+  }
+  .btn.secondary { background: #FFFFFF; color: var(--deep-forest); border: 1px solid var(--sage); }
+  .btn.mint { background: var(--cream-mint); color: var(--deep-forest); border: 1px solid var(--sage); }
+  .btn.danger { background: #FFF5F5; color: var(--coral); border: 1px solid var(--coral); }
+  .btn.chip { padding: 6px 11px; border-radius: 16px; font-size: 12px; }
+
+  input, select, textarea {
+    width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid #B7CBB7;
+    font-size: 14px; color: var(--deep-forest); background: #FFFFFF; margin-top: 4px; margin-bottom: 10px;
+  }
+  .chat-log {
+    background: rgba(10, 29, 20, 0.85); border: 1px solid rgba(174,195,176,0.28);
+    border-radius: 12px; padding: 12px; height: 220px; overflow-y: auto; font-size: 14px; line-height: 1.45;
+  }
+  .msg-user { color: var(--mist); margin-bottom: 8px; }
+  .msg-herba { color: #FFFFFF; margin-bottom: 10px; }
+
+  /* Mobile Portrait responsive layout (< 760px) */
+  @media (max-width: 760px) {
+    .app-shell { flex-direction: column-reverse; }
+    .nav-rail {
+      width: 100%; height: 60px; flex-direction: row; padding: 6px 4px;
+      border-right: none; border-top: 1px solid rgba(174,195,176,0.25); overflow-x: auto;
+    }
+    .brand { display: none; }
+    .nav-btn { justify-content: center; flex-direction: column; padding: 6px 8px; font-size: 11px; gap: 2px; min-width: 66px; }
+  }
+
+  /* Modal backdrop */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(8,22,15,0.78);
+    display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 999;
+  }
+  .modal-box {
+    background: #FFFFFF; color: var(--deep-forest); border-radius: 16px;
+    max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 18px 20px;
+    border: 2px solid var(--sage);
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <nav class="nav-rail" aria-label="Primary Navigation">
+    <div class="brand">
+      <svg width="32" height="32" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#375534" stroke="#E3EED4" stroke-width="3"/><path d="M22 40 C22 26, 36 18, 44 18 C44 30, 36 42, 22 40 Z" fill="#E3EED4"/></svg>
+      <div><div class="brand-title">HerbaRAJ</div><div class="brand-sub" id="deviceBadge">Mobile &amp; TV</div></div>
+    </div>
+    <button class="nav-btn active" data-page="home" onclick="showPage('home')">◉ Home</button>
+    <button class="nav-btn" data-page="customers" onclick="showPage('customers')">◎ Customers</button>
+    <button class="nav-btn" data-page="bodycomp" onclick="showPage('bodycomp')">◈ Body Comp</button>
+    <button class="nav-btn" data-page="products" onclick="showPage('products')">✦ Products</button>
+    <button class="nav-btn" data-page="insights" onclick="showPage('insights')">◆ Insights</button>
+    <button class="nav-btn" data-page="settings" onclick="showPage('settings')">⚙ API &amp; Engine</button>
+  </nav>
+
+  <main class="main-area home-dark" id="mainArea">
+    <div class="top-bar">
+      <h1 class="page-title" id="topTitle">Herba Wellness Assistant</h1>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span class="pill" id="modePill">Coach Mode</span>
+        <span class="pill" id="apiTopPill" onclick="showPage('settings')" onkeydown="if(event.key==='Enter') showPage('settings')" tabindex="0">API Check</span>
+      </div>
+    </div>
+
+    <!-- HOME PAGE -->
+    <section class="page-scroll" id="page-home">
+      <div class="hero-dark-card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <svg width="68" height="68" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" fill="#0F2A1D" stroke="#AEC3B0" stroke-width="2.5"/>
+            <path d="M36 26 Q50 14 64 26 L68 38 Q50 32 32 38 Z" fill="#18242C"/>
+            <circle cx="50" cy="50" r="21" fill="#F2F6EE" stroke="#18242C" stroke-width="2.5"/>
+            <circle cx="42" cy="49" r="5.5" fill="none" stroke="#18242C" stroke-width="2.2"/>
+            <circle cx="58" cy="49" r="5.5" fill="none" stroke="#18242C" stroke-width="2.2"/>
+            <line x1="47.5" y1="49" x2="52.5" y2="49" stroke="#18242C" stroke-width="2"/>
+            <path d="M44 59 Q50 64 56 59" fill="none" stroke="#18242C" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div style="font-size:19px; font-weight:800;" id="homeGreeting">Ready when you are, Coach.</div>
+            <div style="font-size:13px; color:#E3EED4;" id="homeSub">Standalone Wellness AI · Mobile &amp; Android TV</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn mint" id="btnToggleIntro" onclick="toggleCustomerIntro()">Introduce Customer</button>
+          <button class="btn secondary" onclick="openCustomerModal(null)">+ Add Customer</button>
+        </div>
+      </div>
+
+      <div class="hero-dark-card hidden" id="introBanner">
+        <b>Customer Introduction Mode Active</b> — Cross-customer history is hidden for privacy.
+        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn mint" onclick="saveIntroDraft()">Review &amp; Save Profile</button>
+          <button class="btn danger" onclick="endCustomerIntro()">End Handoff → Coach Mode</button>
+        </div>
+      </div>
+
+      <div class="chat-log" id="chatLog">
+        <div class="msg-herba"><b>Herba:</b> Good day, Coach! Your standalone Herbalife Product Catalog (33 items), Wellness/Macro Calculator, Customer Records, and Gemini AI Coach are ready on this device.</div>
+      </div>
+
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin:10px 0;">
+        <button class="btn chip mint" onclick="sendPreset('Explain Formula 1 Nutritional Shake Mix for a customer')">Explain Formula 1</button>
+        <button class="btn chip mint" onclick="sendPreset('Summarize what Herbalife catalog says about Protein Drink Mix and hydration')">Protein &amp; Tea</button>
+        <button class="btn chip mint" onclick="sendPreset('Give me a quick coaching checklist for a weekly customer check-in')">Check-in Checklist</button>
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <input id="chatInput" placeholder="Ask Herba anything about coaching or Herbalife products..." onkeydown="if(event.key==='Enter') sendChat()" />
+        <button class="btn mint" style="height:40px; min-width:84px; margin-top:4px;" onclick="sendChat()">Send</button>
+      </div>
+    </section>
+
+    <!-- CUSTOMERS PAGE -->
+    <section class="page-scroll hidden" id="page-customers">
+      <div class="card" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <input id="custSearch" style="flex:1; margin:0;" placeholder="Search customers by name, phone, email, or goal..." oninput="renderCustomers()" />
+        <button class="btn" onclick="openCustomerModal(null)">+ Add Customer</button>
+      </div>
+      <div id="custList"></div>
+    </section>
+
+    <!-- BODY COMP & WELLNESS PAGE -->
+    <section class="page-scroll hidden" id="page-bodycomp">
+      <div class="card" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <select id="bcCustSelect" style="flex:1; margin:0;" onchange="renderBodyComp()"></select>
+        <button class="btn" onclick="openReadingModal()">+ Add Reading</button>
+      </div>
+
+      <div class="card" id="bcHeroCard">Select or add a customer to view Body Composition &amp; Wellness Formulas.</div>
+      <div class="card" id="bcChartCard"></div>
+      <div class="card">
+        <b>Wellness &amp; Macro Formulas (Mifflin–St Jeor + Reference Estimate)</b>
+        <div class="grid-3" style="margin-top:8px;">
+          <div><label>Activity Level</label>
+            <select id="calcAct" onchange="renderWellnessCalc()">
+              <option value="1.2">Sedentary (1.2×)</option>
+              <option value="1.375">Lightly Active (1.375×)</option>
+              <option value="1.55" selected>Moderately Active (1.55×)</option>
+              <option value="1.725">Very Active (1.725×)</option>
+            </select>
+          </div>
+          <div><label>Goal</label>
+            <select id="calcGoal" onchange="renderWellnessCalc()">
+              <option value="1.0">Maintenance (1.0×)</option>
+              <option value="0.925">Gentle Fat Loss (0.925×)</option>
+              <option value="1.075">Gentle Gain (1.075×)</option>
+            </select>
+          </div>
+          <div><label>Protein (g/kg)</label>
+            <input id="calcProt" type="number" step="0.1" min="0.8" max="2.6" value="1.6" oninput="renderWellnessCalc()" />
+          </div>
+        </div>
+        <div id="wellnessCalcOut" style="font-size:13px; line-height:1.5;"></div>
+      </div>
+      <div class="grid-3" id="bcMetricsGrid"></div>
+    </section>
+
+    <!-- PRODUCTS PAGE -->
+    <section class="page-scroll hidden" id="page-products">
+      <div class="card" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <input id="prodSearch" style="flex:1; margin:0;" placeholder="Search verified Herbalife catalog..." oninput="renderProducts()" />
+        <select id="prodAudience" style="width:140px; margin:0;" onchange="renderProducts()">
+          <option value="coach">Coach View</option>
+          <option value="customer">Customer View</option>
+        </select>
+      </div>
+      <div id="prodCats" style="display:flex; gap:6px; overflow-x:auto; padding-bottom:8px;"></div>
+      <div class="grid-2">
+        <div id="prodList"></div>
+        <div class="card" id="prodDetail">Select a product to view catalog details and source page citation.</div>
+      </div>
+    </section>
+
+    <!-- INSIGHTS PAGE -->
+    <section class="page-scroll hidden" id="page-insights">
+      <div class="grid-3" id="insightsGrid"></div>
+    </section>
+
+    <!-- SETTINGS / API / ENGINE PAGE -->
+    <section class="page-scroll hidden" id="page-settings">
+      <div class="card">
+        <b>Conversation Engine &amp; Providers</b>
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <label>Engine Mode</label>
+            <select id="setEngineMode">
+              <option value="gemini">Gemini API (Google Cloud)</option>
+              <option value="pipeline">My Own Setup (Local Ollama / Custom Endpoint)</option>
+            </select>
+          </div>
+          <div>
+            <label>Coach Name</label>
+            <input id="setCoachName" placeholder="Coach" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>Local / Custom LLM Base URL</label>
+            <input id="setCustomUrl" placeholder="http://127.0.0.1:11434/v1" />
+          </div>
+          <div>
+            <label>Local / Custom Model</label>
+            <input id="setCustomModel" placeholder="qwen3:8b" />
+          </div>
+        </div>
+        <label>Custom Provider API Key (Optional for local Ollama)</label>
+        <input id="setCustomKey" type="password" placeholder="Optional API key for custom endpoint" />
+        <button class="btn" onclick="saveEngineSettings()">Apply Engine &amp; Providers</button>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <b>Gemini API Key &amp; Usage Details</b>
+          <span class="pill" id="apiBadgeSettings">Checking...</span>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+          <input id="setApiKey" type="password" style="flex:1; margin:0;" placeholder="Paste your Gemini API key (AIza...)..." />
+          <button class="btn" onclick="updateAndTestApiKey()">Update &amp; Test API</button>
+          <button class="btn danger" onclick="clearApiKey()">Clear Key</button>
+        </div>
+        <div id="apiUsageDetails" style="margin-top:10px; padding:10px; background:#F2F6EE; border-radius:10px; font-size:13px; line-height:1.5;"></div>
+        <div style="margin-top:8px; display:flex; gap:8px;">
+          <button class="btn secondary" onclick="refreshSettings()">Refresh Usage</button>
+          <button class="btn secondary" onclick="resetUsage()">Reset Usage Counters</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <b>Optional PC Companion URL (Same Wi-Fi)</b>
+        <input id="setPcUrl" placeholder="Optional e.g. http://192.168.1.50:8765" />
+        <button class="btn secondary" onclick="savePcUrl()">Save PC URL</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- FIRST-RUN API SETUP MODAL -->
+<div class="modal-bg hidden" id="apiModal">
+  <div class="modal-box">
+    <h2 style="margin-top:0;">HerbaRAJ — Connect AI Engine</h2>
+    <p style="font-size:13px; color:#375534;">Enter your own Google Gemini API key (<code>AIza...</code>) or switch to a local endpoint later in Settings.</p>
+    <input id="modalApiKey" type="password" placeholder="Paste your Gemini API key..." />
+    <div id="modalApiStatus" style="font-size:12px; color:#B83B3B; margin-bottom:10px;"></div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn" onclick="modalTestAndSave()">Test &amp; Save Key</button>
+      <button class="btn secondary" onclick="modalSaveOnly()">Save Key</button>
+      <button class="btn mint" onclick="modalUseOffline()">Use Offline Mode</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD / EDIT CUSTOMER MODAL -->
+<div class="modal-bg hidden" id="custModal">
+  <div class="modal-box">
+    <h2 id="custModalTitle" style="margin-top:0;">Add Customer</h2>
+    <input type="hidden" id="cmId" />
+    <label>Name *</label><input id="cmName" />
+    <div class="grid-2">
+      <div><label>Phone</label><input id="cmPhone" /></div>
+      <div><label>Email</label><input id="cmEmail" /></div>
+    </div>
+    <div class="grid-3">
+      <div><label>Age</label><input id="cmAge" type="number" /></div>
+      <div><label>Gender</label><select id="cmGender"><option value="">Not specified</option><option>Female</option><option>Male</option><option>Other</option></select></div>
+      <div><label>Height (cm)</label><input id="cmHeight" type="number" step="0.1" /></div>
+    </div>
+    <div class="grid-2">
+      <div><label>Starting Weight (kg)</label><input id="cmStartWt" type="number" step="0.1" /></div>
+      <div><label>Current Weight (kg)</label><input id="cmCurrWt" type="number" step="0.1" /></div>
+    </div>
+    <label>Primary Goal</label><input id="cmGoal" placeholder="e.g. Healthy weight, better energy..." />
+    <div class="grid-2">
+      <div><label>Status</label><select id="cmStatus"><option value="active">Active</option><option value="new">New</option><option value="follow-up-due">Follow-up Due</option><option value="needs-support">Needs Support</option><option value="paused">Paused</option><option value="completed-goal">Completed Goal</option></select></div>
+      <div><label>Next Follow-up (YYYY-MM-DD)</label><input id="cmFollowup" placeholder="2026-12-14" /></div>
+    </div>
+    <label>Recent Feeling / Notes</label><input id="cmNotes" />
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn secondary" onclick="closeCustModal()">Cancel</button>
+      <button class="btn" onclick="submitCustomer()">Save Customer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD BODY COMP READING MODAL -->
+<div class="modal-bg hidden" id="readingModal">
+  <div class="modal-box">
+    <h2 style="margin-top:0;">Add Body Composition Reading</h2>
+    <div class="grid-2">
+      <div><label>Body Weight (kg)</label><input id="rmWt" type="number" step="0.1" /></div>
+      <div><label>BMI</label><input id="rmBmi" type="number" step="0.1" /></div>
+      <div><label>BMR (kcal)</label><input id="rmBmr" type="number" step="1" /></div>
+      <div><label>Body Fat (%)</label><input id="rmFat" type="number" step="0.1" /></div>
+      <div><label>Visceral Fat</label><input id="rmVfat" type="number" step="0.1" /></div>
+      <div><label>Subcutaneous Fat (%)</label><input id="rmSfat" type="number" step="0.1" /></div>
+      <div><label>Muscle Rate (%)</label><input id="rmMusc" type="number" step="0.1" /></div>
+      <div><label>Body Water (%)</label><input id="rmWat" type="number" step="0.1" /></div>
+    </div>
+    <label>Notes</label><input id="rmNotes" />
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn secondary" onclick="closeReadingModal()">Cancel</button>
+      <button class="btn" onclick="submitReading()">Save Reading</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const hasNative = typeof window.HerbaNative !== 'undefined';
+let catalogData = { categories: ['All'], products: [] };
+let selectedCategory = 'All';
+let selectedProductId = null;
+let customerIntroMode = false;
+let currentPage = 'home';
+let cachedCustomers = [];
+
+function initApp() {
+  if (hasNative && HerbaNative.isTVDevice()) {
+    document.body.classList.add('tv-mode');
+    document.getElementById('deviceBadge').textContent = 'Android TV Mode';
+  }
+  try {
+    catalogData = JSON.parse(hasNative ? HerbaNative.getCatalogJson() : '{"categories":["All"],"products":[]}');
+  } catch (e) {}
+  refreshCustomers();
+  renderProducts();
+  refreshSettings(true);
+}
+
+window.onAndroidBack = function() {
+  if (!document.getElementById('apiModal').classList.contains('hidden')) {
+    document.getElementById('apiModal').classList.add('hidden');
+    return 'handled';
+  }
+  if (!document.getElementById('custModal').classList.contains('hidden')) {
+    closeCustModal();
+    return 'handled';
+  }
+  if (!document.getElementById('readingModal').classList.contains('hidden')) {
+    closeReadingModal();
+    return 'handled';
+  }
+  if (currentPage !== 'home') {
+    showPage('home');
+    return 'handled';
+  }
+  return 'exit';
+};
+
+function showPage(pageId) {
+  currentPage = pageId;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
+  document.querySelectorAll('section.page-scroll').forEach(s => s.classList.add('hidden'));
+  document.getElementById('page-' + pageId).classList.remove('hidden');
+
+  const main = document.getElementById('mainArea');
+  main.classList.toggle('home-dark', pageId === 'home');
+  const titles = {
+    home: 'Herba Wellness Assistant',
+    customers: 'Customers',
+    bodycomp: 'Body Composition & Formulas',
+    products: 'Herbalife Product Catalog',
+    insights: 'Coach Insights',
+    settings: 'Engine, API Key & Settings'
+  };
+  document.getElementById('topTitle').textContent = titles[pageId] || 'HerbaRAJ';
+  if (pageId === 'bodycomp') renderBodyComp();
+  if (pageId === 'insights') renderInsights();
+  if (pageId === 'settings') refreshSettings(false);
+}
+
+function toggleCustomerIntro() {
+  customerIntroMode = true;
+  document.getElementById('introBanner').classList.remove('hidden');
+  document.getElementById('modePill').textContent = 'Customer Intro Mode';
+  document.getElementById('homeGreeting').textContent = 'Customer Introduction Mode';
+  document.getElementById('homeSub').textContent = 'Private intake — other customer profiles are hidden.';
+  appendChat('Herba', "Hello! It's nice to meet you. I'm Herba, your wellness coaching assistant. Is it okay if I record a few wellness details so your coach can support you?");
+}
+function endCustomerIntro() {
+  customerIntroMode = false;
+  document.getElementById('introBanner').classList.add('hidden');
+  document.getElementById('modePill').textContent = 'Coach Mode';
+  document.getElementById('homeGreeting').textContent = 'Ready when you are, Coach.';
+  document.getElementById('homeSub').textContent = 'Standalone Wellness AI · Mobile & Android TV';
+  appendChat('Herba', 'Returned to Coach Mode.');
+}
+function saveIntroDraft() {
+  openCustomerModal(null);
+}
+
+function appendChat(who, text) {
+  const log = document.getElementById('chatLog');
+  const div = document.createElement('div');
+  div.className = who === 'You' ? 'msg-user' : 'msg-herba';
+  div.innerHTML = '<b>' + who + ':</b> ' + escapeHtml(text).replace(/\n/g, '<br>');
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+function sendPreset(txt) {
+  document.getElementById('chatInput').value = txt;
+  sendChat();
+}
+function sendChat() {
+  const inp = document.getElementById('chatInput');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = '';
+  appendChat('You', txt);
+
+  // Local catalog/prompt helper context grounded in Herbalife catalog
+  let ctx = customerIntroMode
+    ? 'You are Herba in Customer Introduction Mode. Ask 1 friendly wellness question at a time, request consent first, NEVER mention other customer names/counts, NEVER make medical claims.'
+    : 'You are Herba, a helpful Herbalife wellness coaching assistant. Keep answers encouraging, factual, non-medical, and concise.';
+  const matches = (catalogData.products || []).filter(p => txt.toLowerCase().includes((p.name || '').toLowerCase().split(' ')[0])).slice(0, 2);
+  if (matches.length) {
+    ctx += '\nVerified catalog excerpts:\n' + matches.map(m => m.name + ' (' + m.source_reference + '): ' + m.short_description + ' | Nutrition: ' + m.nutrition_highlights).join('\n');
+  }
+  if (hasNative) {
+    HerbaNative.askAssistant(txt, ctx);
+  } else {
+    appendChat('Herba', 'Preview mode — install APK on Android to query Gemini or Local Engine.');
+  }
+}
+window.onAssistantReply = function(res) {
+  appendChat('Herba', res.reply || 'Done.');
+  refreshSettings(false);
+  if (res.needs_key) {
+    document.getElementById('apiModal').classList.remove('hidden');
+  }
+};
+
+function refreshCustomers() {
+  try {
+    cachedCustomers = JSON.parse(hasNative ? HerbaNative.listCustomers('') : '[]');
+  } catch (e) { cachedCustomers = []; }
+  renderCustomers();
+  const sel = document.getElementById('bcCustSelect');
+  const prev = sel.value;
+  sel.innerHTML = cachedCustomers.length
+    ? cachedCustomers.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('')
+    : '<option value="">No customers yet — add one first</option>';
+  if (prev && cachedCustomers.some(c => String(c.id) === String(prev))) sel.value = prev;
+}
+
+function renderCustomers() {
+  const q = (document.getElementById('custSearch').value || '').toLowerCase();
+  const list = cachedCustomers.filter(c => !q || [c.name, c.phone, c.email, c.goal].join(' ').toLowerCase().includes(q));
+  const box = document.getElementById('custList');
+  if (!list.length) {
+    box.innerHTML = '<div class="card">No customers yet. Tap <b>+ Add Customer</b> to start tracking progress on this device.</div>';
+    return;
+  }
+  box.innerHTML = list.map(c => `
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <div style="font-weight:800; font-size:16px;">${escapeHtml(c.name)}</div>
+        <div style="font-size:12px; color:#4A6650;">Goal: ${escapeHtml(c.goal || 'Not set')} · Weight: ${c.current_weight_kg ?? '—'} kg · Status: ${escapeHtml(c.status || 'active')}</div>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn secondary" onclick="viewCustomerMetrics(${c.id})">View</button>
+        <button class="btn mint" onclick="openCustomerModal(${c.id})">Edit</button>
+        <button class="btn danger" onclick="removeCustomer(${c.id}, '${escapeJs(c.name)}')">Delete</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function viewCustomerMetrics(cid) {
+  document.getElementById('bcCustSelect').value = String(cid);
+  showPage('bodycomp');
+}
+function openCustomerModal(cid) {
+  const c = cid ? cachedCustomers.find(x => x.id === cid) : null;
+  document.getElementById('custModalTitle').textContent = c ? 'Edit Customer Details' : 'Add Customer';
+  document.getElementById('cmId').value = c ? c.id : '';
+  document.getElementById('cmName').value = c ? c.name : '';
+  document.getElementById('cmPhone').value = c ? (c.phone || '') : '';
+  document.getElementById('cmEmail').value = c ? (c.email || '') : '';
+  document.getElementById('cmAge').value = (c && c.age != null) ? c.age : '';
+  document.getElementById('cmGender').value = c ? (c.gender || '') : '';
+  document.getElementById('cmHeight').value = (c && c.height_cm != null) ? c.height_cm : '';
+  document.getElementById('cmStartWt').value = (c && c.starting_weight_kg != null) ? c.starting_weight_kg : '';
+  document.getElementById('cmCurrWt').value = (c && c.current_weight_kg != null) ? c.current_weight_kg : '';
+  document.getElementById('cmGoal').value = c ? (c.goal || '') : '';
+  document.getElementById('cmStatus').value = c ? (c.status || 'active') : 'active';
+  document.getElementById('cmFollowup').value = c ? (c.next_follow_up_at || '') : '';
+  document.getElementById('cmNotes').value = c ? (c.notes || '') : '';
+  document.getElementById('custModal').classList.remove('hidden');
+}
+function closeCustModal() { document.getElementById('custModal').classList.add('hidden'); }
+function submitCustomer() {
+  const name = document.getElementById('cmName').value.trim();
+  if (!name) { alert('Name is required.'); return; }
+  const payload = {
+    id: Number(document.getElementById('cmId').value || 0),
+    name,
+    phone: document.getElementById('cmPhone').value.trim(),
+    email: document.getElementById('cmEmail').value.trim(),
+    age: document.getElementById('cmAge').value.trim(),
+    gender: document.getElementById('cmGender').value,
+    height_cm: document.getElementById('cmHeight').value.trim(),
+    starting_weight_kg: document.getElementById('cmStartWt').value.trim(),
+    current_weight_kg: document.getElementById('cmCurrWt').value.trim(),
+    goal: document.getElementById('cmGoal').value.trim(),
+    status: document.getElementById('cmStatus').value,
+    next_follow_up_at: document.getElementById('cmFollowup').value.trim(),
+    notes: document.getElementById('cmNotes').value.trim(),
+    consent_status: 'granted'
+  };
+  if (hasNative) HerbaNative.saveCustomer(JSON.stringify(payload));
+  closeCustModal();
+  refreshCustomers();
+}
+function removeCustomer(cid, name) {
+  if (!confirm('Delete customer "' + name + '" and all readings?')) return;
+  if (hasNative) HerbaNative.deleteCustomer(cid);
+  refreshCustomers();
+}
+
+function renderBodyComp() {
+  const cid = Number(document.getElementById('bcCustSelect').value || 0);
+  const cust = cachedCustomers.find(c => c.id === cid);
+  const hero = document.getElementById('bcHeroCard');
+  const grid = document.getElementById('bcMetricsGrid');
+  const chart = document.getElementById('bcChartCard');
+  if (!cust) {
+    hero.innerHTML = 'No customer selected.';
+    grid.innerHTML = '';
+    chart.innerHTML = 'Need at least 2 readings for a trend chart.';
+    renderWellnessCalc();
+    return;
+  }
+  let readings = [];
+  try { readings = JSON.parse(hasNative ? HerbaNative.listReadings(cid) : '[]'); } catch (e) {}
+  const latest = readings[0] || {};
+  hero.innerHTML = `<b>${escapeHtml(cust.name)}</b> · Goal: ${escapeHtml(cust.goal || 'Not set')} · Readings saved: ${readings.length}`;
+
+  const specs = [
+    ['body_weight_kg', 'Body Weight', 'kg'], ['bmi', 'BMI', ''], ['bmr_kcal', 'BMR', 'kcal'],
+    ['body_fat_percent', 'Body Fat', '%'], ['visceral_fat', 'VFat', ''], ['subcutaneous_fat_percent', 'S Fat', '%'],
+    ['muscle_rate_percent', 'Muscle Rate', '%'], ['body_water_percent', 'Body Water', '%']
+  ];
+  grid.innerHTML = specs.map(([k, lbl, u]) => {
+    const val = latest[k];
+    const has = val != null && val !== '';
+    return `<div class="card" style="border-left:4px solid ${has ? '#375534' : '#C9D8C7'}">
+      <div style="font-size:12px; color:#4A6650;">${lbl}</div>
+      <div style="font-size:19px; font-weight:800;">${has ? val + ' ' + u : 'Not recorded'}</div>
+    </div>`;
+  }).join('');
+
+  // SVG weight trend chart
+  const pts = readings.slice().reverse().filter(r => r.body_weight_kg != null).map(r => Number(r.body_weight_kg));
+  if (pts.length >= 2) {
+    const min = Math.min(...pts), max = Math.max(...pts), span = Math.max(0.5, max - min);
+    const coords = pts.map((v, i) => `${(24 + i * (252 / (pts.length - 1))).toFixed(1)},${(78 - ((v - min) / span) * 56).toFixed(1)}`).join(' ');
+    chart.innerHTML = `<b>Weight Trend (kg)</b><br><svg width="300" height="96" viewBox="0 0 300 96"><polyline fill="none" stroke="#375534" stroke-width="3" points="${coords}"/></svg>`;
+  } else {
+    chart.innerHTML = '<b>Weight Trend</b> — Add at least 2 readings with weight to display chart.';
+  }
+  renderWellnessCalc(cust, latest);
+}
+
+function renderWellnessCalc(custOverride, latestOverride) {
+  const cid = Number(document.getElementById('bcCustSelect').value || 0);
+  const c = custOverride || cachedCustomers.find(x => x.id === cid);
+  const out = document.getElementById('wellnessCalcOut');
+  if (!c) { out.innerHTML = 'Select a customer above to calculate BMR, Reference Weight, TDEE, and Macros.'; return; }
+  let latest = latestOverride || {};
+  if (!latestOverride && hasNative) {
+    try { latest = JSON.parse(HerbaNative.listReadings(c.id))[0] || {}; } catch (e) {}
+  }
+  const wt = Number(latest.body_weight_kg ?? c.current_weight_kg ?? c.starting_weight_kg ?? 0);
+  const ht = Number(c.height_cm || 0);
+  const age = Number(c.age || 0);
+  const g = (c.gender || '').toLowerCase();
+  const isM = g.startsWith('m'), isF = g.startsWith('f');
+  const lines = [];
+  if (wt > 0 && ht > 0) lines.push(`<b>BMI:</b> ${(wt / ((ht / 100) ** 2)).toFixed(1)}`);
+  if (ht > 0 && (isM || isF)) {
+    const refWt = ht - (isM ? 100 : 105);
+    lines.push(`<b>Height Reference Estimate:</b> ${refWt.toFixed(1)} kg <i>(Simple height-based reference estimate — not a medical target)</i>`);
+  } else {
+    lines.push('<b>Height Reference / Mifflin–St Jeor BMR:</b> Requires Height and explicit Sex/Gender.');
+  }
+  let bmr = Number(latest.bmr_kcal || 0);
+  if (!bmr && wt > 0 && ht > 0 && age > 0 && (isM || isF)) {
+    bmr = Math.round(10 * wt + 6.25 * ht - 5 * age + (isM ? 5 : -161));
+  }
+  if (bmr > 0) {
+    const act = Number(document.getElementById('calcAct').value || 1.55);
+    const gMult = Number(document.getElementById('calcGoal').value || 1.0);
+    const pf = Number(document.getElementById('calcProt').value || 1.6);
+    const tdee = Math.round(bmr * act);
+    const target = Math.round(tdee * gMult);
+    lines.push(`<b>BMR:</b> ${bmr} kcal · <b>TDEE:</b> ${tdee} kcal · <b>Goal Calories:</b> ${target} kcal`);
+    if (wt > 0) {
+      const pG = Math.round(wt * pf), fG = Math.round((target * 0.30) / 9), cKcal = target - pG * 4 - fG * 9, cG = Math.round(cKcal / 4);
+      if (cG < 0) lines.push('<span style="color:#B83B3B;"><b>Macro Warning:</b> Carbohydrate grams became negative; lower protein g/kg or raise target calories.</span>');
+      else lines.push(`<b>Daily Macros:</b> Protein ${pG}g · Fat ${fG}g (30%) · Carbs ${cG}g`);
+    }
+  }
+  out.innerHTML = lines.join('<br>');
+}
+
+function openReadingModal() {
+  if (!document.getElementById('bcCustSelect').value) { alert('Add or select a customer first.'); return; }
+  ['rmWt','rmBmi','rmBmr','rmFat','rmVfat','rmSfat','rmMusc','rmWat','rmNotes'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('readingModal').classList.remove('hidden');
+}
+function closeReadingModal() { document.getElementById('readingModal').classList.add('hidden'); }
+function submitReading() {
+  const cid = Number(document.getElementById('bcCustSelect').value || 0);
+  if (!cid) return;
+  const payload = {
+    customer_id: cid,
+    source_type: 'manual',
+    body_weight_kg: document.getElementById('rmWt').value.trim(),
+    bmi: document.getElementById('rmBmi').value.trim(),
+    bmr_kcal: document.getElementById('rmBmr').value.trim(),
+    body_fat_percent: document.getElementById('rmFat').value.trim(),
+    visceral_fat: document.getElementById('rmVfat').value.trim(),
+    subcutaneous_fat_percent: document.getElementById('rmSfat').value.trim(),
+    muscle_rate_percent: document.getElementById('rmMusc').value.trim(),
+    body_water_percent: document.getElementById('rmWat').value.trim(),
+    source_notes: document.getElementById('rmNotes').value.trim(),
+  };
+  if (hasNative) HerbaNative.addReading(JSON.stringify(payload));
+  closeReadingModal();
+  refreshCustomers();
+  renderBodyComp();
+}
+
+function renderProducts() {
+  const catsBox = document.getElementById('prodCats');
+  catsBox.innerHTML = (catalogData.categories || ['All']).map(cat =>
+    `<button class="btn chip ${cat === selectedCategory ? '' : 'secondary'}" onclick="selectedCategory='${escapeJs(cat)}'; renderProducts()">${escapeHtml(cat)}</button>`
+  ).join('');
+
+  const q = (document.getElementById('prodSearch').value || '').toLowerCase();
+  const items = (catalogData.products || []).filter(p =>
+    (selectedCategory === 'All' || p.category === selectedCategory) &&
+    (!q || [p.name, p.category, p.short_description, p.ingredients, p.nutrition_highlights].join(' ').toLowerCase().includes(q))
+  );
+  const list = document.getElementById('prodList');
+  list.innerHTML = items.map(p => `
+    <div class="card" tabindex="0" onclick="selectProduct('${escapeJs(p.id)}')" onkeydown="if(event.key==='Enter') selectProduct('${escapeJs(p.id)}')" style="cursor:pointer;">
+      <b>${escapeHtml(p.name)}</b><br>
+      <span style="font-size:12px; color:#4A6650;">${escapeHtml(p.category)} · ${escapeHtml(p.source_reference || 'Verified KB')}</span>
+    </div>
+  `).join('');
+  if (items.length && (!selectedProductId || !items.some(i => i.id === selectedProductId))) {
+    selectProduct(items[0].id);
+  }
+}
+
+function selectProduct(id) {
+  selectedProductId = id;
+  const p = (catalogData.products || []).find(x => x.id === id);
+  const box = document.getElementById('prodDetail');
+  if (!p) { box.innerHTML = 'No match found.'; return; }
+  const style = document.getElementById('prodAudience').value;
+  if (style === 'customer') {
+    box.innerHTML = `<h3>${escapeHtml(p.name)}</h3>
+      <p>${escapeHtml(p.short_description || p.detailed_description)}</p>
+      <p><b>Nutrition Highlights:</b> ${escapeHtml(p.nutrition_highlights)}</p>
+      <p><b>How to Enjoy:</b> ${escapeHtml(p.usage_guidance)}</p>
+      <p><b>Label Note:</b> ${escapeHtml(p.allergen_information)}</p>
+      <button class="btn mint" onclick="showPage('home'); sendPreset('Explain ${escapeJs(p.name)} in friendly customer language')">Ask Herba</button>`;
+  } else {
+    box.innerHTML = `<span class="pill">${escapeHtml(p.source_reference || 'KB')}</span>
+      <h3>${escapeHtml(p.name)} (${escapeHtml(p.category)})</h3>
+      <p>${escapeHtml(p.detailed_description || p.short_description)}</p>
+      <p><b>Nutrition:</b> ${escapeHtml(p.nutrition_highlights)}</p>
+      <p><b>Ingredients Mentioned:</b> ${escapeHtml(p.ingredients)}</p>
+      <p><b>Usage:</b> ${escapeHtml(p.usage_guidance)}</p>
+      <p><b>Warnings / Allergens:</b> ${escapeHtml(p.allergen_information)}</p>
+      <button class="btn" onclick="showPage('home'); sendPreset('Give coach talking points for ${escapeJs(p.name)}')">Ask Herba</button>`;
+  }
+}
+
+function renderInsights() {
+  const total = cachedCustomers.length;
+  const active = cachedCustomers.filter(c => c.status === 'active' || c.status === 'new').length;
+  const support = cachedCustomers.filter(c => c.status === 'needs-support' || !c.next_follow_up_at).length;
+  document.getElementById('insightsGrid').innerHTML = [
+    ['Total Customers', total, '#375534'],
+    ['Active / New', active, '#0F2A1D'],
+    ['Needs Follow-up', support, '#B83B3B'],
+  ].map(([lbl, v, col]) => `<div class="card"><div style="font-size:13px; color:#4A6650;">${lbl}</div><div style="font-size:32px; font-weight:800; color:${col};">${v}</div></div>`).join('');
+}
+
+function refreshSettings(isStartup) {
+  if (!hasNative) return;
+  let info = {};
+  try { info = JSON.parse(HerbaNative.getSettingsAndUsage()); } catch (e) {}
+
+  document.getElementById('setEngineMode').value = info.engine_mode || 'gemini';
+  document.getElementById('setCustomUrl').value = info.custom_base_url || 'http://127.0.0.1:11434/v1';
+  document.getElementById('setCustomModel').value = info.custom_model || 'qwen3:8b';
+  document.getElementById('setCoachName').value = info.coach_name || 'Coach';
+  document.getElementById('setPcUrl').value = info.pc_sync_url || '';
+
+  const topPill = document.getElementById('apiTopPill');
+  const setBadge = document.getElementById('apiBadgeSettings');
+  if (info.engine_mode === 'pipeline') {
+    topPill.textContent = 'Local Engine';
+    topPill.classList.remove('alert');
+    setBadge.textContent = 'My Own Setup (' + (info.custom_model || 'Local') + ')';
+  } else if (info.configured) {
+    topPill.textContent = 'API: ' + info.masked_key;
+    topPill.classList.remove('alert');
+    setBadge.textContent = 'Configured · ' + info.masked_key;
+  } else {
+    topPill.textContent = 'Set API Key';
+    topPill.classList.add('alert');
+    setBadge.textContent = 'Not Configured — Offline';
+  }
+
+  document.getElementById('apiUsageDetails').innerHTML =
+    `<b>Mode:</b> ${info.engine_mode === 'pipeline' ? 'My Own Setup (' + escapeHtml(info.custom_model) + ')' : 'Gemini REST API'} · ` +
+    `<b>Active Key:</b> ${escapeHtml(info.masked_key || 'None')}<br>` +
+    `<b>Requests:</b> ${info.total_requests || 0} total · ${info.successful_requests || 0} ok · ${info.quota_hits || 0} quota · ${info.auth_errors || 0} auth err<br>` +
+    `<b>Tokens Used:</b> ${(info.total_tokens || 0).toLocaleString()} total (Prompt: ${(info.prompt_tokens || 0).toLocaleString()} · Output: ${(info.output_tokens || 0).toLocaleString()})<br>` +
+    `<b>Last Model / Status:</b> ${escapeHtml(info.last_model || 'None')} · ${escapeHtml(info.last_status || '')}` +
+    (info.last_error ? `<br><span style="color:#B83B3B;"><b>Last Error:</b> ${escapeHtml(info.last_error)}</span>` : '');
+
+  if (isStartup && !info.configured && !info.local_only && info.engine_mode !== 'pipeline') {
+    document.getElementById('apiModal').classList.remove('hidden');
+  }
+}
+
+function saveEngineSettings() {
+  if (!hasNative) return;
+  HerbaNative.saveSettings(JSON.stringify({
+    engine_mode: document.getElementById('setEngineMode').value,
+    custom_base_url: document.getElementById('setCustomUrl').value.trim(),
+    custom_model: document.getElementById('setCustomModel').value.trim(),
+    custom_api_key: document.getElementById('setCustomKey').value.trim(),
+    coach_name: document.getElementById('setCoachName').value.trim() || 'Coach',
+  }));
+  refreshSettings(false);
+  alert('Engine & Coach settings saved!');
+}
+function updateAndTestApiKey() {
+  const k = document.getElementById('setApiKey').value.trim();
+  if (k.length <= 15) { alert('Please paste a valid Gemini API key first.'); return; }
+  HerbaNative.saveSettings(JSON.stringify({ gemini_api_key: k, engine_mode: 'gemini', local_only: false }));
+  document.getElementById('setApiKey').value = '';
+  HerbaNative.testApi(k);
+}
+function clearApiKey() {
+  HerbaNative.saveSettings(JSON.stringify({ gemini_api_key: '', local_only: true }));
+  refreshSettings(false);
+}
+function resetUsage() { HerbaNative.resetApiUsage(); refreshSettings(false); }
+function savePcUrl() { HerbaNative.saveSettings(JSON.stringify({ pc_sync_url: document.getElementById('setPcUrl').value.trim() })); alert('Saved PC Companion URL.'); }
+
+function modalTestAndSave() {
+  const k = document.getElementById('modalApiKey').value.trim();
+  if (k.length <= 15) { document.getElementById('modalApiStatus').textContent = 'Enter a valid Gemini API key.'; return; }
+  document.getElementById('modalApiStatus').textContent = 'Testing connection...';
+  HerbaNative.saveSettings(JSON.stringify({ gemini_api_key: k, local_only: false }));
+  window._closingOnTest = true;
+  HerbaNative.testApi(k);
+}
+function modalSaveOnly() {
+  const k = document.getElementById('modalApiKey').value.trim();
+  if (k.length <= 15) { document.getElementById('modalApiStatus').textContent = 'Enter a valid Gemini API key.'; return; }
+  HerbaNative.saveSettings(JSON.stringify({ gemini_api_key: k, local_only: false }));
+  document.getElementById('apiModal').classList.add('hidden');
+  refreshSettings(false);
+}
+function modalUseOffline() {
+  HerbaNative.saveSettings(JSON.stringify({ local_only: true }));
+  document.getElementById('apiModal').classList.add('hidden');
+  refreshSettings(false);
+}
+
+window.onApiTestResult = function(res) {
+  refreshSettings(false);
+  if (window._closingOnTest) {
+    window._closingOnTest = false;
+    if (res.ok) {
+      document.getElementById('apiModal').classList.add('hidden');
+      alert(res.message);
+      return;
+    }
+    document.getElementById('modalApiStatus').textContent = res.message || 'Connection failed.';
+    return;
+  }
+  alert((res.ok ? 'Success: ' : 'API Error: ') + (res.message || ''));
+};
+
+function escapeHtml(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function escapeJs(s) { return String(s ?? '').replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+
+window.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>

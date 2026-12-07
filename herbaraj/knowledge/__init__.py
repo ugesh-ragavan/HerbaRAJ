@@ -1,0 +1,1 @@
+"""HerbaRAJ product knowledge loader."""

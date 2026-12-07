@@ -1,0 +1,52 @@
+{
+  "session_id": "20261207-132829-93aca649",
+  "created_at": "2026-12-07T13:28:29+05:30",
+  "last_activity_at": "2026-12-07T15:29:00+05:30",
+  "local_date": "2026-12-07",
+  "timezone": "India Standard Time (+0530)",
+  "status": "active",
+  "context_notes": [],
+  "summary": "",
+  "messages": [
+    {
+      "role": "user",
+      "content": "talk in tamil",
+      "timestamp": "2026-12-07T13:28:42+05:30"
+    },
+    {
+      "role": "user",
+      "content": "talk in tamil",
+      "timestamp": "2026-12-07T13:29:02+05:30"
+    },
+    {
+      "role": "user",
+      "content": "Prepare the latest customer update and report.",
+      "timestamp": "2026-12-07T13:56:38+05:30"
+    },
+    {
+      "role": "user",
+      "content": "Prepare the latest customer update and report.",
+      "timestamp": "2026-12-07T13:59:43+05:30"
+    },
+    {
+      "role": "user",
+      "content": "here is suganthis report",
+      "timestamp": "2026-12-07T15:05:20+05:30"
+    },
+    {
+      "role": "user",
+      "content": "weight is 65",
+      "timestamp": "2026-12-07T15:27:23+05:30"
+    },
+    {
+      "role": "user",
+      "content": "erase the girlfriend info",
+      "timestamp": "2026-12-07T15:28:47+05:30"
+    },
+    {
+      "role": "user",
+      "content": "who is my girlfriend",
+      "timestamp": "2026-12-07T15:29:00+05:30"
+    }
+  ]
+}

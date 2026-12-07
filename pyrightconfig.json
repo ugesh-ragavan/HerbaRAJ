@@ -1,0 +1,16 @@
+{
+  "extraPaths": [
+    ".",
+    "../.venv/Lib/site-packages"
+  ],
+  "typeCheckingMode": "basic",
+  "reportMissingImports": "warning",
+  "reportMissingModuleSource": "none",
+  "reportOptionalMemberAccess": "none",
+  "reportOptionalIterable": "none",
+  "reportAttributeAccessIssue": "none",
+  "reportArgumentType": "none",
+  "reportCallIssue": "none",
+  "reportOptionalSubscript": "none",
+  "reportPossiblyUnboundVariable": "none"
+}

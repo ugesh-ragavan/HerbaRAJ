@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Formula 1 Nutritional Shake Mix",
+    "category": "Core Nutrition",
+    "short_description": "A balanced meal-replacement shake mix providing protein, fiber, and essential vitamins and minerals.",
+    "detailed_description": "Formula 1 Nutritional Shake Mix is designed to support daily nutrition and weight-management goals when used as part of a balanced diet and active lifestyle.",
+    "ingredients": "Soy protein isolate, fructose, dietary fiber, vitamins, and minerals (check product label for exact flavor-specific ingredients).",
+    "preparation": "Blend or stir 2 scoops (approx. 26 g) with 250 ml of semi-skimmed milk or soy beverage.",
+    "usage_guidance": "Enjoy 1 to 2 shakes daily as part of a balanced meal plan, as guided by the product label.",
+    "allergen_information": "Contains soy. Some flavors or preparation liquids (such as dairy milk) may contain milk or other allergens; always check the label.",
+    "storage_information": "Store in a cool, dry place with the lid tightly closed.",
+    "faqs": [
+      {
+        "q": "Can I mix it with water?",
+        "a": "The standard label preparation uses 250 ml of semi-skimmed milk or soy beverage for balanced protein and nutrients. Follow the label on your container."
+      }
+    ],
+    "source_reference": "Official Herbalife Product Label (Editable Coach Knowledge Base)",
+    "last_reviewed_at": "2026-12-07"
+  },
+  {
+    "name": "Personalized Protein Powder",
+    "category": "Protein",
+    "short_description": "A fat-free protein supplement powder to help support daily protein intake.",
+    "detailed_description": "Personalized Protein Powder combines soy and whey protein to help customize daily protein intake without adding extra fat or sugar.",
+    "ingredients": "Soy protein isolate, whey protein concentrate (check product label for full list).",
+    "preparation": "Add 1 to 2 tablespoons to your Formula 1 shake, yogurt, or beverage and mix well.",
+    "usage_guidance": "Use 1 to 3 servings daily depending on individual protein needs and label directions.",
+    "allergen_information": "Contains soy and milk (whey).",
+    "storage_information": "Keep tightly closed in a cool, dry place.",
+    "faqs": [],
+    "source_reference": "Official Herbalife Product Label (Editable Coach Knowledge Base)",
+    "last_reviewed_at": "2026-12-07"
+  },
+  {
+    "name": "Herbal Tea Concentrate",
+    "category": "Energy & Hydration",
+    "short_description": "A low-calorie, refreshing tea blend with green tea and orange pekoe extracts.",
+    "detailed_description": "Herbal Tea Concentrate is a flavorful, low-calorie beverage option that provides a gentle caffeine boost.",
+    "ingredients": "Green tea extract, orange pekoe extract, cardamom, hibiscus, malva sylvestris (check label for flavor).",
+    "preparation": "Mix 1/2 teaspoon (approx. 1.7 g) with 200-250 ml of hot or cold water.",
+    "usage_guidance": "Enjoy 1 to 2 servings per day. Contains caffeine; not recommended for children or pregnant/nursing women.",
+    "allergen_information": "Check product label for flavor-specific allergen details.",
+    "storage_information": "Store in a cool, dry place.",
+    "faqs": [],
+    "source_reference": "Official Herbalife Product Label (Editable Coach Knowledge Base)",
+    "last_reviewed_at": "2026-12-07"
+  },
+  {
+    "name": "Herbal Aloe Concentrate",
+    "category": "Digestive Wellness & Hydration",
+    "short_description": "A refreshing aloe vera beverage concentrate to encourage daily water intake.",
+    "detailed_description": "Herbal Aloe Concentrate is made from aloe vera leaf juice and helps make water more enjoyable for daily hydration.",
+    "ingredients": "Purified aloe vera leaf juice, citric acid, natural flavors (check label for exact flavor).",
+    "preparation": "Mix 3 capfuls (15 ml) with 120 ml of water, or 120 ml in 1 liter of water.",
+    "usage_guidance": "Enjoy daily as part of your hydration routine, following the label instructions.",
+    "allergen_information": "Check product label for specific allergen information.",
+    "storage_information": "Refrigerate after opening.",
+    "faqs": [],
+    "source_reference": "Official Herbalife Product Label (Editable Coach Knowledge Base)",
+    "last_reviewed_at": "2026-12-07"
+  }
+]

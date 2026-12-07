@@ -1,0 +1,28 @@
+{
+    "assistant_name": "Herba",
+    "hud_style": "face",
+    "proactive_audio": true,
+    "gemini_api_key": "AQ.Ab8RN6JnLtkIQ7s0GAr4V3HR9dcEXx4U76OHMtMtt9bDSnWZ1A",
+    "os_system": "windows",
+    "local_only": false,
+    "user_name": "Ugesh",
+    "ui_color": "#00f0ff",
+    "camera_index": 0,
+    "eco_mode": true,
+    "wake_word_enabled": true,
+    "wake_sleep_timeout": 180,
+    "avatar_style": "minimal_boy",
+    "push_to_talk_enabled": false,
+    "providers": {
+        "mode": "gemini",
+        "pipeline": {
+            "llm": "openai_compat@ollama",
+            "stt": "",
+            "tts": ""
+        },
+        "creds": {},
+        "sidecar": "",
+        "sidecar_first": false,
+        "coding": ""
+    }
+}
